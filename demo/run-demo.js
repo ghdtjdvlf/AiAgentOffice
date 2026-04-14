@@ -12,10 +12,10 @@
 const BASE_URL = process.argv[2] ?? "http://localhost:9876";
 
 const AGENTS = [
-  { name: "Alice", skillId: "planner",    activity: ["idle", "typing", "reading"] },
-  { name: "Bob",   skillId: "coder",      activity: ["typing", "reading", "idle", "typing"] },
-  { name: "Carol", skillId: "researcher", activity: ["reading", "idle", "reading", "typing"] },
-  { name: "Dave",  skillId: "reviewer",   activity: ["idle", "reading", "typing", "idle"] },
+  { name: "기획자",   skillId: "planner",    activity: ["idle", "typing", "reading"] },
+  { name: "개발자",   skillId: "coder",      activity: ["typing", "reading", "idle", "typing"] },
+  { name: "리서처",   skillId: "researcher", activity: ["reading", "idle", "reading", "typing"] },
+  { name: "리뷰어",   skillId: "reviewer",   activity: ["idle", "reading", "typing", "idle"] },
 ];
 
 async function post(path, body) {
@@ -37,17 +37,17 @@ async function patch(path, body) {
 }
 
 async function main() {
-  console.log(`Connecting to ${BASE_URL} ...`);
+  console.log(`${BASE_URL} 에 연결 중...`);
 
   // Register all demo agents
   const sessions = [];
   for (const agent of AGENTS) {
     const result = await post("/agents/register", { name: agent.name, skillId: agent.skillId });
     sessions.push({ ...agent, sessionId: result.sessionId, step: 0 });
-    console.log(`Registered: ${agent.name} (sessionId=${result.sessionId})`);
+    console.log(`등록 완료: ${agent.name} (sessionId=${result.sessionId})`);
   }
 
-  console.log("Demo agents active. Press Ctrl+C to stop.\n");
+  console.log("데모 에이전트 실행 중. 종료하려면 Ctrl+C\n");
 
   // Cycle activity states every 3 seconds
   setInterval(async () => {
@@ -68,7 +68,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("Failed to connect:", err.message);
-  console.error(`Make sure the server is running at ${BASE_URL}`);
+  console.error("연결 실패:", err.message);
+  console.error(`서버가 ${BASE_URL} 에서 실행 중인지 확인하세요`);
   process.exit(1);
 });

@@ -1,7 +1,7 @@
 {
   "id": "planner",
-  "name": "Planner",
+  "name": "기획자",
   "role": "plan",
-  "description": "Plans tasks and coordinates agent workflows",
+  "description": "작업을 계획하고 에이전트 워크플로우를 조율합니다",
   "color": { "primary": "#b04aff", "badge": "#4a1a6e" }
 }

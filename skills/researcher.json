@@ -1,7 +1,7 @@
 {
   "id": "researcher",
-  "name": "Researcher",
+  "name": "리서처",
   "role": "researcher",
-  "description": "Searches and analyzes information to support other agents",
+  "description": "정보를 검색하고 분석하여 다른 에이전트를 지원합니다",
   "color": { "primary": "#ffda4a", "badge": "#5e4e1a" }
 }

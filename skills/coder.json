@@ -1,7 +1,7 @@
 {
   "id": "coder",
-  "name": "Coder",
+  "name": "개발자",
   "role": "developer",
-  "description": "Implements features and fixes bugs",
+  "description": "기능을 구현하고 버그를 수정합니다",
   "color": { "primary": "#4aff7a", "badge": "#1a4e2a" }
 }

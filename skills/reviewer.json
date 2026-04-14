@@ -1,7 +1,7 @@
 {
   "id": "reviewer",
-  "name": "Reviewer",
+  "name": "리뷰어",
   "role": "code reviewer",
-  "description": "Reviews code for quality and correctness",
+  "description": "코드 품질과 정확성을 검토합니다",
   "color": { "primary": "#4a9eff", "badge": "#1a3a6e" }
 }
