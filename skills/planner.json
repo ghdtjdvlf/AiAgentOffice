@@ -1,0 +1,7 @@
+{
+  "id": "planner",
+  "name": "Planner",
+  "role": "plan",
+  "description": "Plans tasks and coordinates agent workflows",
+  "color": { "primary": "#b04aff", "badge": "#4a1a6e" }
+}

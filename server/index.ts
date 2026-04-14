@@ -7,6 +7,8 @@ import { fileURLToPath } from "url";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from "fs";
 import { spawn, type ChildProcess } from "child_process";
 import crypto from "crypto";
+import { loadSkills, watchSkillsDir } from "./skillLoader.js";
+import { customAgentRouter } from "./customAgentApi.js";
 
 import { JsonlWatcher } from "./watcher.js";
 import { CodexJsonlWatcher } from "./codexWatcher.js";
@@ -62,6 +64,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = parseInt(process.env.PORT || "9876", 10);
 const CLAUDE_PROJECTS_DIR = join(homedir(), ".claude", "projects");
 const CODEX_SESSIONS_DIR = join(homedir(), ".codex", "sessions");
+const SKILLS_DIR = process.env.SKILLS_DIR ?? join(process.cwd(), "skills");
+
+// Load skill plugins
+loadSkills(SKILLS_DIR);
+watchSkillsDir(SKILLS_DIR);
 
 // ── Assets ──────────────────────────────────────────────────────────────
 
@@ -179,6 +186,8 @@ const testAgentData = new Map<number, { folderName: string; role: string; parent
 // ── Express app ─────────────────────────────────────────────────────────
 
 const app = express();
+app.use(express.json());
+app.use("/api", customAgentRouter);
 
 app.get("/share/:token", (req, res) => {
   const { token } = req.params;

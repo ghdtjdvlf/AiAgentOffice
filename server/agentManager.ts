@@ -591,3 +591,115 @@ export function handleWatchedLine(file: WatchedFile, line: string): void {
     resolveSessionLabel: (sessionId) => resolveSessionLabel("codex", sessionId),
   });
 }
+
+// ── Custom agent API ─────────────────────────────────────────────────────
+
+export function registerCustomAgent(opts: {
+  sessionId: string;
+  name: string;
+  role: string;
+  description?: string;
+  colors?: { primary: string; badge: string };
+  parentAgentId?: number;
+}): TrackedAgent {
+  const key = getAgentKey("custom", opts.sessionId);
+  const existing = agents.get(key);
+  if (existing) return existing;
+
+  const agentId = nextAgentId++;
+
+  const agent: TrackedAgent = {
+    key,
+    provider: "custom",
+    id: agentId,
+    sessionId: opts.sessionId,
+    projectDir: "custom",
+    projectName: opts.name,
+    nameSource: "explicit",
+    jsonlFile: "",
+    fileOffset: 0,
+    lineBuffer: "",
+    activity: "idle",
+    activeTools: new Map(),
+    activeToolNames: new Map(),
+    activeSubagentToolIds: new Map(),
+    activeSubagentToolNames: new Map(),
+    isWaiting: false,
+    permissionSent: false,
+    hadToolsInTurn: false,
+    lastActivityTime: Date.now(),
+    totalInputTokens: 0,
+    totalOutputTokens: 0,
+    totalCacheRead: 0,
+    totalCacheCreation: 0,
+    turnCount: 0,
+    totalDurationMs: 0,
+    toolHistory: [],
+    toolCounts: {},
+    conversation: [],
+    agentSetting: opts.role,
+    agentDescription: opts.description,
+    role: opts.role,
+    parentAgentId: opts.parentAgentId,
+  };
+
+  agents.set(key, agent);
+
+  broadcast({
+    type: "agentCreated",
+    id: agentId,
+    folderName: opts.name,
+    parentAgentId: opts.parentAgentId,
+  });
+
+  const colors = opts.colors ?? { primary: "#8899aa", badge: "#3a4450" };
+  broadcast({
+    type: "agentRole",
+    id: agentId,
+    role: opts.role,
+    autoDetected: false,
+    colors,
+  });
+
+  console.log(`[Custom] Registered agent: ${opts.name} (id=${agentId}, role=${opts.role})`);
+  return agent;
+}
+
+export function updateCustomAgentActivity(sessionId: string, activity: string): boolean {
+  const agent = agents.get(getAgentKey("custom", sessionId));
+  if (!agent) return false;
+
+  agent.activity = activity as TrackedAgent["activity"];
+  agent.lastActivityTime = Date.now();
+  broadcast({ type: "agentStatus", id: agent.id, status: activity });
+  return true;
+}
+
+export function updateCustomAgentStats(sessionId: string, stats: {
+  inputTokens?: number;
+  outputTokens?: number;
+  turnCount?: number;
+  model?: string;
+}): boolean {
+  const agent = agents.get(getAgentKey("custom", sessionId));
+  if (!agent) return false;
+
+  if (stats.inputTokens !== undefined) agent.totalInputTokens += stats.inputTokens;
+  if (stats.outputTokens !== undefined) agent.totalOutputTokens += stats.outputTokens;
+  if (stats.turnCount !== undefined) agent.turnCount = stats.turnCount;
+  if (stats.model !== undefined) agent.model = stats.model;
+
+  broadcast(buildAgentStatsMessage(agent));
+  return true;
+}
+
+export function removeCustomAgent(sessionId: string): boolean {
+  const key = getAgentKey("custom", sessionId);
+  const agent = agents.get(key);
+  if (!agent) return false;
+
+  agents.delete(key);
+  broadcast({ type: "agentClosed", id: agent.id });
+  console.log(`[Custom] Removed agent: ${agent.projectName} (id=${agent.id})`);
+  return true;
+}

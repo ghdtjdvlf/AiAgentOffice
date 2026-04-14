@@ -1,0 +1,7 @@
+{
+  "id": "reviewer",
+  "name": "Reviewer",
+  "role": "code reviewer",
+  "description": "Reviews code for quality and correctness",
+  "color": { "primary": "#4a9eff", "badge": "#1a3a6e" }
+}

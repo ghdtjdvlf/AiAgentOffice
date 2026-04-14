@@ -1,0 +1,7 @@
+{
+  "id": "coder",
+  "name": "Coder",
+  "role": "developer",
+  "description": "Implements features and fixes bugs",
+  "color": { "primary": "#4aff7a", "badge": "#1a4e2a" }
+}

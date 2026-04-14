@@ -4,7 +4,7 @@
  * See LICENSE-SERGEY-ADDITIONS and NOTICE.
  */
 
-export type AgentProvider = "claude" | "codex";
+export type AgentProvider = "claude" | "codex" | "custom";
 
 export interface WatchedFile {
   provider: AgentProvider;

@@ -1,0 +1,7 @@
+{
+  "id": "researcher",
+  "name": "Researcher",
+  "role": "researcher",
+  "description": "Searches and analyzes information to support other agents",
+  "color": { "primary": "#ffda4a", "badge": "#5e4e1a" }
+}
